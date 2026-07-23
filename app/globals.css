@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f3f6f8;
+  --surface-soft: #eef3f5;
+  --ink: #14212b;
+  --muted: #5b6b76;
+  --accent: #0f766e;
+  --accent-dark: #0b5f59;
+  --accent-soft: #e5f4f1;
+  --border: #d7e0e6;
+  --border-strong: #b7c5cf;
+  --background: var(--bg);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: var(--font-body-family), "Segoe UI", sans-serif;
+  --font-display: var(--font-display-family), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 32%),
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.06), transparent 28%),
+    linear-gradient(180deg, #f7fafb 0%, var(--bg) 40%, #eef3f6 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  min-height: 100%;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, white);
+  color: var(--ink);
+}
+
+.hero-atmosphere {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.55), transparent 45%),
+    radial-gradient(ellipse at 20% 20%, rgba(45, 212, 191, 0.18), transparent 42%),
+    radial-gradient(ellipse at 80% 10%, rgba(148, 163, 184, 0.2), transparent 40%);
+}
+
+.hero-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(20, 33, 43, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 33, 43, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, black, transparent 85%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fillBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.8s ease-out both;
+}
+
+.animate-rise-delayed {
+  animation: rise 0.9s ease-out 0.15s both;
+}
+
+.skill-bar {
+  transform-origin: left center;
+  animation: fillBar 1.1s ease-out both;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
