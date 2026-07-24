@@ -3,23 +3,54 @@
 import { FormEvent, useState } from "react";
 import { profile } from "@/lib/data";
 
-export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "ready">("idle");
+type Status = "idle" | "sending" | "sent" | "error";
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+export default function Contact() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
+
+    // Honeypot — bots fill this; humans leave it empty
+    if (String(form.get("_gotcha") || "").trim()) {
+      setStatus("sent");
+      return;
+    }
+
     const name = String(form.get("name") || "").trim();
     const email = String(form.get("email") || "").trim();
     const message = String(form.get("message") || "").trim();
 
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name || "a visitor"}`);
-    const body = encodeURIComponent(
-      `Hi Chris,\n\n${message}\n\n— ${name}${email ? `\n${email}` : ""}`,
-    );
+    setStatus("sending");
 
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setStatus("ready");
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portfolio inquiry from ${name || "a visitor"}`,
+          _template: "table",
+          _replyto: email,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send");
+      }
+
+      formEl.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -94,7 +125,8 @@ export default function Contact() {
                 <input
                   name="name"
                   required
-                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3 text-[var(--ink)] outline-none transition focus:border-[var(--accent)]"
+                  disabled={status === "sending"}
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3 text-[var(--ink)] outline-none transition focus:border-[var(--accent)] disabled:opacity-60"
                   placeholder="Jane Doe"
                 />
               </label>
@@ -104,7 +136,8 @@ export default function Contact() {
                   name="email"
                   type="email"
                   required
-                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3 text-[var(--ink)] outline-none transition focus:border-[var(--accent)]"
+                  disabled={status === "sending"}
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3 text-[var(--ink)] outline-none transition focus:border-[var(--accent)] disabled:opacity-60"
                   placeholder="jane@example.com"
                 />
               </label>
@@ -114,19 +147,41 @@ export default function Contact() {
                   name="message"
                   required
                   rows={5}
-                  className="w-full resize-y rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3 text-[var(--ink)] outline-none transition focus:border-[var(--accent)]"
+                  disabled={status === "sending"}
+                  className="w-full resize-y rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3 text-[var(--ink)] outline-none transition focus:border-[var(--accent)] disabled:opacity-60"
                   placeholder="Tell me a little about the project or role..."
                 />
               </label>
+              {/* Honeypot field — hidden from users */}
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
             </div>
             <button
               type="submit"
-              className="mt-6 inline-flex rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-dark)]"
+              disabled={status === "sending"}
+              className="mt-6 inline-flex rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-dark)] disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Send Message
+              {status === "sending" ? "Sending…" : "Send Message"}
             </button>
-            {status === "ready" ? (
-              <p className="mt-3 text-sm text-[var(--muted)]">Opening your email client…</p>
+            {status === "sent" ? (
+              <p className="mt-3 text-sm text-[var(--accent)]">
+                Message sent — I&apos;ll get back to you soon.
+              </p>
+            ) : null}
+            {status === "error" ? (
+              <p className="mt-3 text-sm text-red-600">
+                Something went wrong. Email me directly at{" "}
+                <a href={`mailto:${profile.email}`} className="underline">
+                  {profile.email}
+                </a>
+                .
+              </p>
             ) : null}
           </form>
         </div>
