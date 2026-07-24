@@ -58,9 +58,8 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noreferrer"
+            href={profile.resumeUrl}
+            download
             onClick={() => setOpen(false)}
             className="mt-1 inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--accent-dark)] md:mt-0"
           >
