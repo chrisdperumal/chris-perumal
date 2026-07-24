@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f3f6f8;
-  --surface-soft: #eef3f5;
-  --ink: #14212b;
-  --muted: #5b6b76;
-  --accent: #0f766e;
-  --accent-dark: #0b5f59;
-  --accent-soft: #e5f4f1;
-  --border: #d7e0e6;
-  --border-strong: #b7c5cf;
+  /* Palette drawn from the hero portrait: charcoal blazer, steel-blue shirt, soft stone background */
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --surface-soft: #e8eef5;
+  --surface-alt: #eef1f6;
+  --ink: #1a1a1b;
+  --muted: #384553;
+  --accent: #3d5f8a;
+  --accent-dark: #2a4466;
+  --accent-soft: #dfe8f2;
+  --border: #cfd6df;
+  --border-strong: #a8b3c1;
   --background: var(--bg);
   --foreground: var(--ink);
 }
@@ -26,10 +29,16 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 32%),
-    radial-gradient(circle at top right, rgba(37, 99, 235, 0.06), transparent 28%),
-    linear-gradient(180deg, #f7fafb 0%, var(--bg) 40%, #eef3f6 100%);
+  background-color: #f5f3ef;
+  background-image:
+    linear-gradient(
+      165deg,
+      #f8f6f2 0%,
+      #f3f1ed 28%,
+      #eef1f6 62%,
+      #e9eef5 100%
+    );
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100%;
@@ -40,26 +49,59 @@ body {
   color: var(--ink);
 }
 
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-copy {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+.section-band {
+  position: relative;
+  scroll-margin-top: 6rem;
+  border-top: 1px solid var(--border);
+  padding-block: 5.5rem;
+}
+
+.section-band--soft {
+  background: color-mix(in srgb, var(--surface-soft) 55%, transparent);
+}
+
+.section-band--alt {
+  background: color-mix(in srgb, var(--surface-alt) 72%, white);
+}
+
+.section-band--raised {
+  background: color-mix(in srgb, white 78%, transparent);
+}
+
 .hero-atmosphere {
   pointer-events: none;
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(120deg, rgba(255, 255, 255, 0.55), transparent 45%),
-    radial-gradient(ellipse at 20% 20%, rgba(45, 212, 191, 0.18), transparent 42%),
-    radial-gradient(ellipse at 80% 10%, rgba(148, 163, 184, 0.2), transparent 40%);
+    linear-gradient(105deg, rgba(248, 246, 242, 0.35) 0%, transparent 52%),
+    radial-gradient(ellipse 55% 60% at 18% 45%, rgba(166, 192, 225, 0.2), transparent 72%),
+    radial-gradient(ellipse 50% 45% at 88% 20%, rgba(220, 214, 205, 0.25), transparent 70%);
 }
 
-.hero-atmosphere::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.35;
-  background-image:
-    linear-gradient(rgba(20, 33, 43, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 33, 43, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(180deg, black, transparent 85%);
+.hero-photo {
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 @keyframes rise {
@@ -73,26 +115,12 @@ body {
   }
 }
 
-@keyframes fillBar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .animate-rise {
   animation: rise 0.8s ease-out both;
 }
 
 .animate-rise-delayed {
   animation: rise 0.9s ease-out 0.15s both;
-}
-
-.skill-bar {
-  transform-origin: left center;
-  animation: fillBar 1.1s ease-out both;
 }
 
 a,

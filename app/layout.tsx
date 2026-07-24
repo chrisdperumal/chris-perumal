@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Newsreader, Source_Sans_3 } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Newsreader({
   subsets: ["latin"],
   variable: "--font-display-family",
 });
 
-const body = Manrope({
+const body = Source_Sans_3({
   subsets: ["latin"],
   variable: "--font-body-family",
 });
 
 export const metadata: Metadata = {
-  title: "Chris Perumal | Software Developer",
+  title: "Chris Perumal | Software Engineer",
   description:
-    "Portfolio of Chris Perumal — software developer focused on React products, cloud systems, and research-minded engineering.",
+    "Portfolio of Chris Davis Perumal — software engineer building AI-powered platforms and research software for computational neuroscience.",
 };
 
 export default function RootLayout({

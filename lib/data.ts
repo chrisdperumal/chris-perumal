@@ -1,74 +1,175 @@
 export const profile = {
-  name: "Chris Perumal",
-  brand: "CHRIS",
-  role: "Software Developer",
-  tagline: "Learn. Research. Develop.",
-  headline: "Building reliable, user-focused software products.",
+  name: "Chris Davis Perumal",
+  brand: "CHRIS PERUMAL",
+  role: "Software Engineer · AI Systems & Research Software",
+  tagline: "Product engineering. Research software. Applied AI.",
+  headline:
+    "Building AI-powered platforms and research software that turn complex systems into usable products.",
   summary:
-    "I design and ship scalable web applications with a focus on product quality, maintainability, and clear user experiences—from polished React interfaces to dependable cloud-backed services.",
+    "I love building software that starts with a question rather than a specification. Throughout my career, I’ve enjoyed taking ambiguous ideas, exploring different approaches, and turning them into practical, maintainable systems. From enterprise web applications to AI-powered workflows and developer platforms, I’m driven by curiosity, continuous learning, and the challenge of creating software that people genuinely enjoy using.",
   location: "Pittsburgh, Pennsylvania, United States",
   email: "contact@chrisperumal.com",
   linkedin: "https://linkedin.com/in/chris-perumal",
-  availability: ["Open to Work", "Remote Friendly", "Full-time", "Consulting"],
+  github: "https://github.com/chrisdperumal",
+  resumeUrl: "/Chris-Perumal-Resume-2026.pdf",
+  photo: "/chris-perumal.png",
+  availability: ["Open to Work", "Remote Friendly", "Full-time"],
 };
 
 export const navItems = [
   { href: "#home", label: "Home" },
   { href: "#experience", label: "Experience" },
-  { href: "#education", label: "Education" },
-  { href: "#projects", label: "Projects" },
+  { href: "#research", label: "Research" },
   { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];
 
 export const experience = [
   {
     title: "Software Developer",
-    company: "IBACOS",
+    company: "IBACOS Inc",
     location: "Pittsburgh, PA",
-    period: "Feb 2025 — Present",
+    period: "Feb 2025 — July 2026",
     type: "Full-time",
     description:
-      "Building and maintaining product tooling that helps homebuilders improve construction quality and performance. Focused on reliable React experiences, thoughtful UX, and practical ML-assisted workflows.",
+      "Delivered full-stack web applications, AI-powered workflows, and cloud services for Perform, IBACOS’s building performance platform, using Laravel, React, PostgreSQL, MySQL, and AWS.",
     achievements: [
-      "Develop and maintain the PERFORM Tool with React for homebuilding innovation teams",
-      "Support debugging and stability improvements across related React Native experiences",
-      "Research and develop machine learning proof-of-concepts using AWS and TensorFlow",
-      "Collaborate with cross-functional teams to ship features that improve builder workflows",
+      "Led AI/ML initiatives spanning the IBACOS Agent, AI-powered media auto-tagging, AI-assisted checkpoint classification, human-in-the-loop validation, and a photo-first platform architecture",
+      "Designed an AI-assisted media classification pipeline using semantic search, vector embeddings, and human feedback loops to reduce manual review effort and improve tagging accuracy",
+      "Architected an enterprise AI agent with Model Context Protocol (MCP) and the Laravel AI SDK, enabling secure, extensible integration of AI capabilities into the Perform platform",
+      "Built a Playwright end-to-end testing framework that expanded automated coverage of critical workflows and improved release confidence",
     ],
-    technologies: ["React", "React Native", "AWS", "TensorFlow", "JavaScript", "Node.js"],
+    technologies: [
+      "Laravel",
+      "React",
+      "PostgreSQL",
+      "MySQL",
+      "AWS",
+      "MCP",
+      "Laravel AI SDK",
+      "Playwright",
+      "Vector embeddings",
+    ],
   },
   {
-    title: "Software Engineer Intern",
-    company: "IBACOS",
+    title: "Research Assistant",
+    company: "Duquesne University",
     location: "Pittsburgh, PA",
-    period: "Jun 2023 — Aug 2024",
-    type: "Internship",
+    period: "Aug 2023 — July 2026",
+    type: "Part-time",
     description:
-      "Contributed to frontend product development and exploratory ML work while supporting production tooling used by homebuilding partners.",
+      "Translated computational neuroscience requirements into production-quality software and visualization tools for agent-based pain modeling research.",
     achievements: [
-      "Maintained and extended the PERFORM Tool using React",
-      "Assisted with debugging and quality improvements on a React Native app",
-      "Built ML application POCs leveraging AWS services and TensorFlow",
-      "Strengthened delivery habits around testing, iteration, and clear documentation",
+      "Architected a platform exposing NetLogo3D agent-based pain simulations (neuropathic and bladder models) through Spring Boot REST APIs for programmatic execution and result retrieval",
+      "Developed an interactive React/WebGL visualization of the central amygdala, rendering 3D neuron populations and neural connectivity to support computational neuroscience research",
+      "Operated AWS-hosted production deployments (EC2, S3) for the research web application, including WebSocket-driven async simulation workflows and 3D asset delivery",
+      "Collaborated with interdisciplinary researchers to ship maintainable research software used in publications and conference work",
     ],
-    technologies: ["React", "React Native", "AWS", "TensorFlow", "Python"],
+    technologies: ["React", "WebGL", "Spring Boot", "NetLogo3D", "AWS", "WebSockets", "REST APIs"],
   },
   {
     title: "Developer",
     company: "SAP Labs India",
-    location: "Bengaluru, India",
+    location: "Bangalore, India",
     period: "Aug 2015 — Nov 2022",
     type: "Full-time",
     description:
-      "Front-end specialist building enterprise SAP applications for manufacturing and Shutdown Turnaround and Outages (STO) workflows, with supporting knowledge across SAP CDS, ABAP, and Gateway.",
+      "Developed enterprise supply chain and manufacturing solutions on SAP S/4HANA Cloud using SAP Fiori, microservices, and full-stack development practices.",
     achievements: [
-      "Delivered production SAP UI5 applications used in manufacturing operations",
-      "Built features supporting Shutdown Turnaround and Outages (STO) processes",
-      "Worked with SAP CDS, ABAP, and Gateway services to connect UI and business logic",
-      "Collaborated across engineering teams to ship maintainable enterprise software",
+      "Delivered core product features including Audit Logging, Transportation Resource Planning (TRP), and SAP Fiori Elements extensions for enterprise customers",
+      "Optimized application performance, reducing Supply and Demand page load times from 12 seconds to 4 seconds",
+      "Mentored three business partners and two junior developers, accelerating team onboarding and delivery",
+      "Partnered with enterprise stakeholders on-site to gather requirements, plan releases, and ensure successful project delivery",
     ],
-    technologies: ["SAP UI5", "JavaScript", "ABAP", "CDS", "OData", "Gateway"],
+    technologies: ["SAP Fiori", "S/4HANA", "JavaScript", "Microservices", "SAP UI5"],
+  },
+];
+
+export const researchProjects = [
+  {
+    name: "NeuroPainModel",
+    description:
+      "A research platform that exposes NetLogo3D agent-based pain simulations through web APIs and interactive visualization—so collaborators can run neuropathic and bladder pain models, inspect results, and explore 3D neuron populations in the central amygdala without installing specialized desktop software.",
+    stack: ["React", "WebGL", "Spring Boot", "NetLogo3D", "AWS", "WebSockets"],
+    highlights: [
+      "Browser-accessible simulation workflows with parameter controls and result retrieval via REST APIs",
+      "Interactive React/WebGL visualization of central amygdala neuron populations and connectivity",
+      "AWS-hosted production deployment with WebSocket-driven async simulation runs and 3D asset delivery",
+      "Supports interdisciplinary collaboration between computational modelers and neuroscience researchers",
+    ],
+    links: {
+      site: "https://neuropainmodel.com",
+      paper: "https://doi.org/10.61403/2473-5493.1107",
+    },
+    image: "/neuropainmodel-screenshot.png",
+    imageZoom: "/neuropainmodel-zoomed.png",
+  },
+  // Future: Inner Alignment — add when ready for public
+];
+
+export const publications = [
+  {
+    title:
+      "Predicting Pain Using a Data-Driven Agent-Based Model of the Bilateral Central Amygdala",
+    authors:
+      "Blesson K Paul, Megan Kwiatkowski, Fatima Zhantibiyeva, Sudhuman Singh, Claire Nguyen, Sri Vaishnavi Devi Singari, Chris Davis Perumal, Iniya Anandan, Anisha P Adke, Katelyn E Sadler, Yarimar Carrasquillo, Rachael Miller Neilan, Benedict J Kolber",
+    year: 2026,
+    status: "In review" as const,
+  },
+  {
+    title: "Web Application for Simulation of an Agent-Based Model in NetLogo3D",
+    authors: "Perumal, Chris Davis; Nofal, Abraham; Kolber, Benedict J.; Miller Neilan, Rachael",
+    venue: "Spora: A Journal of Biomathematics, Vol. 11, 64–75",
+    year: 2025,
+    status: "Published" as const,
+    url: "https://doi.org/10.61403/2473-5493.1107",
+  },
+  {
+    title:
+      "Quantifying pro- vs. anti-nociceptive PKC-delta positive neurons in the central nucleus of the amygdala for use in a web-based virtual model of pain",
+    authors: "Nofal, A.; Perumal, C. D.; Anandan, I.; Kraeuter, K.; Neilan, R.; Kolber, B. J.",
+    venue: "Society for Neuroscience Conference, Chicago, IL",
+    year: 2024,
+    status: "Conference" as const,
+  },
+];
+
+export const skills = [
+  {
+    category: "Languages",
+    items: ["Python", "Java", "JavaScript", "TypeScript", "PHP", "C"],
+  },
+  {
+    category: "AI / ML",
+    items: [
+      "Model Context Protocol (MCP)",
+      "Laravel AI SDK",
+      "vector embeddings",
+      "semantic search",
+      "PostgreSQL pgvector",
+      "human-in-the-loop validation",
+    ],
+  },
+  {
+    category: "Software Engineering",
+    items: [
+      "Laravel",
+      "React",
+      "Spring Boot",
+      "Node.js",
+      "Next.js",
+      "React Native",
+      "Playwright",
+      "PostgreSQL",
+      "MySQL",
+      "REST APIs",
+      "microservices",
+    ],
+  },
+  {
+    category: "Cloud / DevOps",
+    items: ["AWS (EC2, S3, Lambda)", "Docker", "Terraform", "Azure", "Cloud Foundry"],
   },
 ];
 
@@ -77,151 +178,20 @@ export const education = [
     degree: "Master of Science",
     field: "Computer Science",
     school: "Duquesne University",
-    period: "2022 — 2024",
+    location: "Pittsburgh, PA, United States",
+    period: "Dec 2024",
+    gpa: "3.9",
     detail:
-      "Graduate study focused on software systems, research collaboration, and applied computing—including work that led to a published web simulation platform.",
+      "Graduate study in computer science with applied research in agent-based modeling and research software engineering—work that contributed to a published web simulation platform.",
   },
   {
     degree: "Bachelor of Engineering",
-    field: "Computer Engineering",
+    field: "Computer Science",
     school: "Cambridge Institute of Technology",
-    period: "2011 — 2015",
+    location: "Bangalore, India",
+    period: "May 2015",
+    gpa: "3.3",
     detail:
-      "Foundational training in computer engineering, software development, and systems thinking that launched a career in enterprise and product engineering.",
-  },
-];
-
-export const learningFocus = [
-  "Machine Learning Applications",
-  "Cloud Architecture on AWS",
-  "Modern React Product Design",
-  "Research-to-Product Delivery",
-];
-
-export const projects = [
-  {
-    name: "ABM Simulation Web App",
-    category: "Research",
-    description:
-      "A browser-based platform that lets researchers run an agent-based NetLogo3D pain model without installing specialized software—adjust parameters, visualize output, and export results.",
-    stack: ["React", "Web Apps", "NetLogo3D", "Data Visualization"],
-    features: [
-      "Parameter controls for accessible simulation runs in the browser",
-      "Visualization and export workflows for research collaboration",
-      "Published in Spora: A Journal of Biomathematics (2025)",
-    ],
-    links: {
-      paper: "https://ir.library.illinoisstate.edu/spora/vol11/iss1/6/",
-    },
-  },
-  {
-    name: "PERFORM Tool",
-    category: "Product",
-    description:
-      "Product tooling at IBACOS that helps homebuilding teams improve construction quality, process insight, and operational decision-making through a responsive React experience.",
-    stack: ["React", "JavaScript", "AWS", "Product UX"],
-    features: [
-      "Maintained and extended core React workflows for builder teams",
-      "Improved reliability through debugging and iterative delivery",
-      "Explored ML-assisted enhancements with AWS and TensorFlow",
-    ],
-    links: {},
-  },
-  {
-    name: "Customer Insights Dashboard",
-    category: "Web",
-    description:
-      "Responsive analytics platform that unified product and support metrics to improve decision-making across stakeholders.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL"],
-    features: [
-      "Unified product and support metrics in one readable view",
-      "Responsive layouts for desktop and mobile review sessions",
-      "Clear visual hierarchy to speed up operational decisions",
-    ],
-    links: {},
-  },
-  {
-    name: "Workflow Automation Service",
-    category: "Backend",
-    description:
-      "Event-driven backend service that reduced manual operations and improved delivery reliability for recurring engineering workflows.",
-    stack: ["Node.js", "AWS", "Serverless"],
-    features: [
-      "Event-driven architecture for scalable automation",
-      "Reduced manual operational overhead across teams",
-      "Improved reliability with cloud-native deployment patterns",
-    ],
-    links: {},
-  },
-  {
-    name: "Developer Experience Toolkit",
-    category: "DevOps",
-    description:
-      "Shared tooling for CI/CD, observability, and quality gates across multiple engineering teams.",
-    stack: ["GitHub Actions", "Terraform", "OpenTelemetry"],
-    features: [
-      "Reusable CI/CD and quality-gate patterns",
-      "Observability foundations for faster debugging",
-      "Infrastructure-as-code practices for consistent environments",
-    ],
-    links: {},
-  },
-];
-
-export const projectFilters = ["All", "Product", "Research", "Web", "Backend", "DevOps"] as const;
-
-export const skillBars = [
-  { name: "React / React Native", level: 92 },
-  { name: "JavaScript / TypeScript", level: 90 },
-  { name: "Node.js", level: 86 },
-  { name: "SAP UI5", level: 88 },
-  { name: "AWS", level: 80 },
-  { name: "Python", level: 78 },
-  { name: "TensorFlow / ML", level: 75 },
-  { name: "PostgreSQL", level: 72 },
-];
-
-export const tools = [
-  "React",
-  "React Native",
-  "Next.js",
-  "Node.js",
-  "TypeScript",
-  "JavaScript",
-  "Python",
-  "AWS",
-  "TensorFlow",
-  "SAP UI5",
-  "ABAP",
-  "Spring Boot",
-  "PostgreSQL",
-  "MongoDB",
-  "Docker",
-  "GitHub Actions",
-];
-
-export const methodologies = [
-  "Product-Focused Engineering",
-  "Clean Architecture",
-  "API Design",
-  "CI/CD & Quality Gates",
-  "Cloud-Native Delivery",
-  "Research Prototyping",
-  "ML Proof-of-Concepts",
-  "Cross-Functional Collaboration",
-];
-
-export const expertise = [
-  {
-    title: "Frontend",
-    items: ["React & React Native", "SAP UI5 Applications", "Responsive Product UI"],
-  },
-  {
-    title: "Backend & Cloud",
-    items: ["Node.js Services", "AWS Deployments", "API & Data Workflows"],
-  },
-  {
-    title: "Applied AI",
-    items: ["TensorFlow POCs", "Research-to-Product Paths", "Simulation Interfaces"],
+      "Foundational training in computer science and software development that launched a career in enterprise and product engineering.",
   },
 ];
